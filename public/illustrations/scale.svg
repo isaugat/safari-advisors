@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" stroke="#1f2655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- gears -->
+  <g stroke-width="1.6">
+    <circle cx="96" cy="62" r="24" fill="#fff"/><circle cx="96" cy="62" r="9"/>
+    <path d="M96 30v8M96 86v8M64 62h8M120 62h8M73 39l6 6M113 79l6 6M73 85l6-6M113 45l6-6"/>
+    <circle cx="146" cy="36" r="16" fill="#fff"/><circle cx="146" cy="36" r="6"/>
+    <path d="M146 14v6M146 52v6M124 36h6M162 36h6"/>
+  </g>
+  <path d="M60 22c20-14 46-18 70-12" stroke-width="1.4"/><path d="M182 12h10M188 8l4 4-4 4" stroke-width="1.4"/>
+  <!-- steps -->
+  <path d="M112 196v-22h40v22M152 196v-48h44v48M196 196v-80h48v80" fill="#fff"/>
+  <path d="M152 148l10-8h44l-10 8M196 116l10-8h48l-10 8M112 174l10-8h30" />
+  <path d="M244 116l10-8v80l-10 8z" fill="#1f2655"/>
+  <path d="M100 196h170"/>
+  <!-- trophy -->
+  <path d="M206 62h28v10c0 12-6 20-14 20s-14-8-14-20z" fill="#fff"/>
+  <path d="M206 66h-8c0 10 4 14 10 14M234 66h8c0 10-4 14-10 14M220 92v8M210 106h20v-6h-20z" />
+  <path d="M214 70v10" stroke="#2f6fdb"/>
+  <path d="M250 52l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" stroke-width="1.2"/>
+  <!-- person climbing -->
+  <circle cx="132" cy="96" r="8" fill="#1f2655"/>
+  <path d="M132 104c-4 10-6 20-4 30M128 134l14 14 10 0M128 134l-10 16-2 24M130 112l16-8 12 6M130 114l-14 10" />
+  <path d="M116 174h-8M152 148h0" />
+  <!-- plant -->
+  <path d="M262 196v-10h18v10" fill="#fff"/><path d="M271 186c-2-14-10-22-14-24M271 186c0-16 6-26 12-30M271 186c4-8 10-12 16-12" stroke-width="1.5"/>
+</svg>

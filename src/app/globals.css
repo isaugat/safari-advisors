@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #1f2655;
+  --color-navy: #0f2c5e;
+  --color-navy-2: #163a78;
+  --color-brand: #2f6fdb; /* 4.75:1 with white text: passes AA */
+  --color-brand-dark: #1f56b8;
+  --color-sky: #5b9bf0; /* accents on dark backgrounds only */
+  --color-tint: #e6f1fc;
+  --color-body: #414651;
+  --color-muted: #5f6472;
+  --color-line: #d5d7da;
+  --font-sans: var(--font-inter);
+}
+
+@layer base {
+  body { @apply bg-white text-body antialiased; }
+  h1, h2, h3 { @apply text-ink font-bold tracking-tight; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { @apply outline-2 outline-offset-3 outline-sky; }
+  html:has(dialog[open]) { @apply overflow-hidden; }
+}
+
+@layer components {
+
+.container-x {
+  @apply mx-auto w-full max-w-[1240px] px-5 sm:px-6;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm bg-brand px-7 py-3.5 text-[15px] font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_8px_18px_rgba(47,111,219,0.32)] active:translate-y-0 active:shadow-none disabled:pointer-events-none disabled:opacity-60;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink px-14 py-3.5 text-[15px] text-ink transition hover:bg-ink hover:text-white;
+}
+
+/* Line above a hero heading */
+.eyebrow {
+  @apply text-lg font-medium text-ink md:text-xl;
+}
+
+/* Underline input */
+.field {
+  @apply w-full border-0 border-b border-[#8d92a3] bg-transparent px-0 py-2 text-[15px] text-ink transition placeholder:text-muted hover:border-ink focus:border-brand focus:shadow-[0_1px_0_#2f6fdb] focus:outline-none;
+}
+
+.section-title {
+  @apply text-3xl md:text-4xl;
+}
+
+/* Card that lifts up-left over a navy offset shadow on hover, or when a link inside has keyboard focus */
+.card-lift {
+  @apply rounded-lg border border-line bg-white transition duration-250 ease-out hover:-translate-2.5 hover:border-ink hover:shadow-[10px_10px_0_#1f2655] has-focus-visible:-translate-2.5 has-focus-visible:border-ink has-focus-visible:shadow-[10px_10px_0_#1f2655];
+}
+
+/* Header link: underline grows from the left */
+.nav-link {
+  @apply bg-linear-to-r from-brand to-brand bg-[length:0_2px] bg-bottom-left bg-no-repeat py-3 transition-[background-size,color] duration-250 hover:bg-[length:100%_2px] hover:text-brand;
+}
+
+/* Small pill link to a related page */
+.pill-link {
+  @apply inline-block rounded-full border border-[#c9ced8] px-4.5 py-2.5 text-sm text-ink transition hover:border-brand hover:bg-[#f3f8fe] hover:text-brand;
+}
+
+}
+
+/* Blog/legal body copy written as HTML in content files */
+.prose-lite h2 { @apply mt-10 mb-3 text-2xl; }
+.prose-lite h3 { @apply mt-8 mb-2 text-xl; }
+.prose-lite p { @apply my-4 leading-7; }
+.prose-lite ul { @apply my-4 list-disc space-y-2 pl-6; }
+.prose-lite ol { @apply my-4 list-decimal space-y-2 pl-6; }
+.prose-lite strong { @apply text-ink; }
+
+/* Motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes zoom-out { from { transform: scale(1.08); } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.rise { animation: rise 0.7s ease-out both; }
+.pop { animation: pop 0.45s ease-out both; }
+.zoom-out { animation: zoom-out 14s ease-out both; }
+.draw { animation: draw 1.8s 0.5s ease-out both; }
+
+/* Sections fade up as they scroll in. Browsers without scroll timelines just show them. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+
+/* Client logos: each list holds its logos twice, so moving by half loops without a jump */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee ul { display: flex; width: max-content; padding: 10px 0; animation: marquee 45s linear infinite; }
+.marquee-rev ul { animation-duration: 50s; animation-direction: reverse; }
+.marquee:hover ul, .clients:has(input:checked) ul { animation-play-state: paused; }
+
+dialog[open] { animation: rise 0.3s ease-out both; }
+dialog::backdrop { background: rgba(15, 22, 58, 0.62); animation: fade 0.2s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+  .marquee { mask-image: none; }
+  .marquee ul { flex-wrap: wrap; justify-content: center; width: auto; }
+  .marquee [aria-hidden], .clients-pause { display: none; }
+}
