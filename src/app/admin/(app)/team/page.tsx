@@ -14,7 +14,7 @@ export default async function Team() {
       <h1 className="text-3xl">Team</h1>
       <p className="mt-2 max-w-2xl text-sm">
         <strong className="text-ink">Owners</strong> see everything and manage the team.{" "}
-        <strong className="text-ink">Staff</strong> handle enquiries and applications.
+        <strong className="text-ink">Staff</strong> handle enquiries, applications and subscribers.
       </p>
 
       <div className="mt-8 overflow-x-auto rounded-lg border border-line bg-white">

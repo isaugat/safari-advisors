@@ -5,9 +5,11 @@ import { posts } from "./posts";
 
 export { services, industries, posts };
 
+export const liveUrl = "https://safariadvisor.com.np";
+
 export const site = {
   name: "Safari Advisor",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://safariadvisor.com.np",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? liveUrl,
   tagline: "Chartered accountants and financial advisors for Nepal's growing businesses.",
   phone: "+977 9860104977",
   email: "info@safariadvisor.com.np",
@@ -15,6 +17,9 @@ export const site = {
   facebook: "https://www.facebook.com/safariadvisors",
   instagram: "https://www.instagram.com/safari_advisors/",
 };
+
+// False on staging and local copies.
+export const isLive = site.url === liveUrl;
 
 export const serviceLabels: Record<string, string> = {
   registration: "Business Registration",
@@ -66,7 +71,17 @@ export const team = [
 ];
 
 // Only real, client-approved quotes. The section hides itself while this is empty.
-export const testimonials: { quote: string; author: string; company: string }[] = [];
+export const testimonials: { highlight: string; title: string; quote: string; author: string; company: string; photo: string }[] = [
+  {
+    highlight: "Boosting Productivity",
+    title: "and Ensuring Long-Term Success",
+    quote:
+      "Safari Advisor has been a game-changer for our business. Their expert advice, personalized service and commitment to our success have helped us reach new heights and secure our financial future.",
+    author: "Bidish Acharya",
+    company: "Drishtant Technologies",
+    photo: "/testimonials/bidish-portrait.jpg",
+  },
+];
 
 // Open roles. The careers page still takes general CVs while this is empty.
 export const jobs: { slug: string; title: string; type: string; summary: string }[] = [];

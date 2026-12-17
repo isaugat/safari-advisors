@@ -1,10 +1,12 @@
 "use server";
+import { notify, serviceNames, welcomeSubscriber } from "@/lib/mail";
 import { adminDb } from "@/lib/supabase";
 
 export type FormState = { ok: boolean; message: string } | null;
 
 // shortcut: honeypot only, no rate limit; add Vercel BotID or Turnstile if spam shows up.
 const TYPES = ["general", "callback", "appointment"] as const;
+const SUBJECTS: Record<string, string> = { general: "New enquiry", callback: "Call-back request", appointment: "Appointment request" };
 const str = (fd: FormData, k: string, max = 200) => String(fd.get(k) ?? "").trim().slice(0, max);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -36,6 +38,19 @@ export async function submitEnquiry(_: FormState, fd: FormData): Promise<FormSta
     console.error("enquiry insert failed", error);
     return { ok: false, message: "Something went wrong. Please call or email us instead." };
   }
+  notify({
+    subject: `${SUBJECTS[row.type]} from ${row.name}`,
+    fields: {
+      Name: row.name,
+      Phone: row.phone,
+      Email: row.email,
+      Service: serviceNames(row.service),
+      "Preferred date": row.preferred_date,
+      Message: row.message,
+    },
+    adminPath: "/admin",
+    replyTo: row.email,
+  });
   return { ok: true, message: "Thanks! We'll get back to you within one working day." };
 }
 
@@ -59,19 +74,22 @@ export async function submitApplication(_: FormState, fd: FormData): Promise<For
     console.error("cv upload failed", up.error);
     return { ok: false, message: "Upload failed. Please try again or email your CV." };
   }
-  const { error } = await db.from("applications").insert({
-    name,
-    email,
-    phone: str(fd, "phone", 30),
-    position: str(fd, "position", 120) || "General application",
-    message: str(fd, "message", 3000),
-    cv_path: path,
-  });
+  const phone = str(fd, "phone", 30);
+  const position = str(fd, "position", 120) || "General application";
+  const message = str(fd, "message", 3000);
+  const { error } = await db.from("applications").insert({ name, email, phone, position, message, cv_path: path });
   if (error) {
     await db.storage.from("cvs").remove([path]); // don't leave an orphaned CV
     console.error("application insert failed", error);
     return { ok: false, message: "Something went wrong. Please try again." };
   }
+  // The CV stays in private storage: the email links to the admin area instead of attaching it.
+  notify({
+    subject: `Job application from ${name}`,
+    fields: { Name: name, Email: email, Phone: phone, Position: position, Message: message },
+    adminPath: "/admin/applications",
+    replyTo: email,
+  });
   return { ok: true, message: "Thanks for applying! We'll review your CV and get in touch." };
 }
 
@@ -82,10 +100,11 @@ export async function subscribe(_: FormState, fd: FormData): Promise<FormState> 
   const db = adminDb();
   if (!db) return { ok: false, message: "Sign-ups are not connected yet." };
   // upsert: signing up twice is not an error
-  const { error } = await db.from("subscribers").upsert({ email }, { onConflict: "email", ignoreDuplicates: true });
+  const { data, error } = await db.from("subscribers").upsert({ email }, { onConflict: "email", ignoreDuplicates: true }).select();
   if (error) {
     console.error("subscribe failed", error);
     return { ok: false, message: "Something went wrong. Please try again." };
   }
+  if (data.length) welcomeSubscriber(email); // empty when already signed up: thank them once only
   return { ok: true, message: "You're subscribed. Thanks!" };
 }

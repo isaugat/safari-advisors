@@ -35,7 +35,7 @@ create table if not exists public.staff (
   created_at timestamptz not null default now()
 );
 
--- Newsletter sign-ups from the site footer. Export from Supabase > Table editor when sending a mailing.
+-- Newsletter sign-ups from the site footer. Listed under Admin > Subscribers; export from Supabase > Table editor when sending a mailing.
 create table if not exists public.subscribers (
   email text primary key check (email = lower(email)),
   created_at timestamptz not null default now()

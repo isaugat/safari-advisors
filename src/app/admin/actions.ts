@@ -62,6 +62,13 @@ export async function updateApplication(fd: FormData) {
   await updateRow("applications", APPLICATION_STATUS, fd);
 }
 
+export async function removeSubscriber(fd: FormData) {
+  await requireStaff();
+  const { error } = await db().from("subscribers").delete().eq("email", str(fd, "email"));
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin/subscribers");
+}
+
 // Supabase has no "get user by email"; teams here are small, one page covers them.
 async function findUserId(email: string) {
   const { data, error } = await db().auth.admin.listUsers({ perPage: 1000 });

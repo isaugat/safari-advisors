@@ -4,7 +4,7 @@ import { createServerClient } from "@supabase/ssr";
 // Keeps admin sessions alive: refreshes the Supabase auth cookie before /admin pages render.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url?.startsWith("https://") || !key) return response;
 

@@ -89,15 +89,21 @@ export default function Home() {
         <section className="reveal container-x py-20">
           <h2 className="section-title text-center">Clients and Testimonials</h2>
           <p className="mt-2.5 mb-12 text-center text-lg">What our clients say about us.</p>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-12">
             {testimonials.map((t) => (
-              <figure key={t.author} className="bg-[#eef4fc] p-8 md:p-12">
-                <svg width="36" height="32" viewBox="0 0 36 32" fill="#1f2655" aria-hidden><path d="M0 0h14v14L8 32H2l4-18H0zM20 0h14v14l-6 18h-6l4-18h-6z" /></svg>
-                <blockquote className="mt-6 text-[15px] leading-relaxed">{t.quote}</blockquote>
-                <figcaption className="mt-6">
-                  <p className="text-xl font-semibold text-ink">{t.author}</p>
-                  <p className="text-sm">{t.company}</p>
-                </figcaption>
+              <figure key={t.author} className="md:flex md:items-center">
+                <div className="relative z-10 mx-auto -mb-10 aspect-[4/3] bg-[#5f86c4] w-[calc(100%-3rem)] max-w-[360px] shrink-0 md:my-8 md:-mr-10 md:ml-7 md:w-[360px] md:max-w-[36%]">
+                  <Image src={t.photo} alt={t.author} fill sizes="360px" className="object-cover mix-blend-luminosity" />
+                </div>
+                <div className="bg-[#eef4fc] px-6 pt-18 pb-10 md:flex-1 md:py-12 md:pr-12 md:pl-24">
+                  <svg width="36" height="32" viewBox="0 0 36 32" fill="#1f2655" aria-hidden><path d="M0 0h14v14L8 32H2l4-18H0zM20 0h14v14l-6 18h-6l4-18h-6z" /></svg>
+                  <h3 className="mt-6 mb-4 text-[26px] leading-[1.3] font-bold text-ink"><span className="text-[#2f6fdb]">{t.highlight}</span> {t.title}</h3>
+                  <blockquote className="max-w-[520px] text-[15px] leading-relaxed">{t.quote}</blockquote>
+                  <figcaption className="mt-6">
+                    <p className="text-xl font-semibold text-ink">{t.author}</p>
+                    <p className="text-sm">{t.company}</p>
+                  </figcaption>
+                </div>
               </figure>
             ))}
           </div>

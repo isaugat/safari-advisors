@@ -15,6 +15,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const nav = [
     { href: "/admin", label: "Enquiries", badge: enq },
     { href: "/admin/applications", label: "Applications", badge: apps },
+    { href: "/admin/subscribers", label: "Subscribers", badge: 0 },
     ...(me.role === "owner" ? [{ href: "/admin/team", label: "Team", badge: 0 }] : []),
     { href: "/admin/account", label: "Account", badge: 0 },
   ];

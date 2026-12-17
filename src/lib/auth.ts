@@ -10,7 +10,7 @@ export type Staff = { email: string; role: Role };
 // Cookie-based Supabase Auth client. Server-only: it holds the secret key, the browser only gets session cookies.
 export async function authClient() {
   const store = await cookies();
-  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+  return createServerClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => {
